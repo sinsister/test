@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ورود به چت</title>
+    <style>
+      body {
+        font-family: Tahoma, Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #f5f5f5;
+      }
+      .login {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      input {
+        width: 100%;
+        padding: 0.5rem;
+        margin-top: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      button {
+        margin-top: 1rem;
+        width: 100%;
+        padding: 0.5rem;
+        background: #0066cc;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login">
+      <h2>ورود به چت</h2>
+      <label for="pwd">پسورد:</label>
+      <input type="password" id="pwd" placeholder="پسورد را وارد کنید" />
+      <button id="loginBtn">ورود</button>
+      <p id="msg" style="color: red; margin-top: 0.5rem"></p>
+    </div>
+
+    <script>
+      const CORRECT_PASSWORD = "123456"; // ← این مقدار را به دلخواه تغییر دهید
+      const loginBtn = document.getElementById("loginBtn");
+      const msg = document.getElementById("msg");
+
+      loginBtn.addEventListener("click", () => {
+        const pwd = document.getElementById("pwd").value;
+        if (pwd === CORRECT_PASSWORD) {
+          // ذخیرهٔ یک پرچم ساده برای نشان دادن ورود موفق
+          sessionStorage.setItem("chatLoggedIn", "true");
+          // هدایت به صفحهٔ چت
+          location.href = "chat.html";
+        } else {
+          msg.textContent = "پسورد اشتباه است!";
+        }
+      });
+    </script>
+  </body>
+</html>
